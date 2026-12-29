@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 76 1285 798"><g id="fish" fill="#101010">
+    <path id="upward-fish" d="M82.1667 76H478.0834L82.1667 874Z M478.0834 76H874V874Z M82.1667 874A443.4708 443.4708 0 0 1 874 874Z"/>
+    <path id="rightward-fish" fill="#015296" d="M874 76H1366.8333V475Z M874 874H1366.8333V475Z"/>
+    <circle id="left-eye" cx="478.0834" cy="323.55" r="38.45"/>
+    <circle id="right-eye" cx="1201.4" cy="475" r="38.45"/>
+  </g></svg>

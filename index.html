@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="WIRES: A WBC-in-the-Loop Real2Sim Pipeline for Wheeled-Legged Mobile Manipulation.">
+<meta name="theme-color" content="#ffffff">
+<title>WIRES — Whole-Body Control in the Loop</title>
+<link rel="icon" href="./assets/mark.svg?v=7" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=7.0.0">
+<script>document.documentElement.classList.add("js");</script>
+<script src="./app.js?v=7.0.0" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary navigation">
+  <a class="nav-brand" href="#top">
+    <img class="nav-mark" src="./assets/mark.svg" width="28" height="21" alt="">
+    <span class="nav-title">WIRES</span>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <img class="nav-crest" src="./assets/xjtu-crest.png" width="22" height="22" alt="XJTU">
+    <img class="nav-lab" src="./assets/vave-lab.svg?v=5" width="26" height="16" alt="">
+    <span class="nav-lab-text">VAVE Lab</span>
+  </a>
+  <div class="nav-links">
+    <a class="pill out hide-sm" href="#skills">Skills</a>
+    <a class="pill out hide-sm" href="#method">Pipeline</a>
+    <a class="pill out hide-sm" href="#gallery">Demos</a>
+    <a class="pill out hide-sm" href="#control">Geometry</a>
+    <a class="pill solid" href="#results">Results</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-head">
+    <p class="eyebrow rv">WIRES · Xi'an Jiaotong University · VAVE Lab</p>
+    <h1 class="hx rv">Whole-body control,<br>in the loop.</h1>
+    <p class="hero-sub rv">A Real2Sim pipeline for wheeled-legged mobile manipulation.</p>
+  </div>
+  <div class="wrap-mid hero-stage rv">
+    <div class="media" id="preview-media" data-player="preview" data-hero="overview">
+      <a class="cover" href="./assets/hero-wires-v7.mp4" aria-label="Play WIRES closed-loop demonstration">
+        <img src="./assets/hero-wires-v7.webp" width="1280" height="720" fetchpriority="high" alt="A2-W and Z1 whole-body manipulation demonstration">
+        <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+      </a>
+      <video controls muted loop playsinline preload="metadata" poster="./assets/hero-wires-v7.webp" aria-label="WIRES closed-loop demonstration" hidden tabindex="0"><source src="./assets/hero-wires-v7.mp4" type="video/mp4"></video>
+    </div>
+    <a class="direct preview-fallback" href="./assets/hero-wires-v7.mp4">Open video file</a>
+
+    <div class="capsule">
+      <p class="capsule-copy"><strong id="hero-title-stat">936/936 blind trials · 0 falls.</strong><span id="hero-context">Closed-loop WBC on Unitree A2-W + Z1.</span></p>
+      <div class="seg" role="group" aria-label="Featured demonstration">
+        <button type="button" data-hero-mode="overview" aria-pressed="true" aria-controls="preview-media">WIRES</button>
+        <button type="button" data-hero-mode="hardware" aria-pressed="false" aria-controls="preview-media">Hardware</button>
+        <button type="button" data-hero-mode="simulation" aria-pressed="false" aria-controls="preview-media">Tabletop</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS CHRONOPHOTOGRAPHY -->
+<section class="sec band" id="skills" aria-labelledby="skills-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Whole-Body Control</p>
+    <h2 class="hx rv" id="skills-title">Six skills.<br>One policy.</h2>
+  </div>
+  <div class="wrap-wide rv">
+    <div class="stage-card">
+      <img src="./assets/wbc-chrono6.png" width="3885" height="1862" loading="lazy" alt="Six whole-body control skills: in-place circle, cross, deep crouch, S-curve, in-place turn, and forward locomotion">
+    </div>
+  </div>
+</section>
+
+<!-- REAL2SIM PIPELINE -->
+<section class="sec" id="method" aria-labelledby="method-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Real2Sim</p>
+    <h2 class="hx rv" id="method-title">RGB video in.<br>Interactive scene out.</h2>
+  </div>
+  <div class="wrap-wide rv">
+    <ol class="step-grid" aria-label="Real2Sim pipeline">
+      <li class="step-card">
+        <span class="step-num">01</span>
+        <img src="./assets/rgb-capture.svg" width="350" height="192" loading="lazy" alt="RGB video capture">
+        <h3>Monocular RGB</h3>
+      </li>
+      <li class="step-card">
+        <span class="step-num">02</span>
+        <img src="./assets/rgb-layers.svg" width="350" height="192" loading="lazy" alt="3DGS background and physics foreground">
+        <h3>3DGS + PhysX</h3>
+      </li>
+      <li class="step-card">
+        <span class="step-num">03</span>
+        <img src="./assets/rgb-collection.svg?v=5.4.1" width="350" height="192" loading="lazy" alt="WBC-in-the-loop demonstration synthesis">
+        <h3>WBC-in-the-Loop</h3>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="sec band" id="architecture" aria-labelledby="arch-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Architecture</p>
+    <h2 class="hx rv" id="arch-title">10 Hz vision.<br>50 Hz whole-body.</h2>
+  </div>
+  <div class="wrap-wide rv">
+    <ol class="pipe-strip" aria-label="Control frequencies">
+      <li><span>Observations</span><strong>Dual RGB · State</strong></li>
+      <li><span>VLA Policy</span><strong>π₀.₅ · 10 Hz</strong></li>
+      <li><span>Controller</span><strong>RL-WBC · 50 Hz</strong></li>
+      <li><span>Actuation</span><strong>Wheels · Legs · Arm</strong></li>
+    </ol>
+    <a class="stage-card arch-preview" href="./architecture-image.html" aria-label="Inspect full system architecture diagram">
+      <img src="./assets/system-architecture.png" width="3840" height="1692" loading="lazy" alt="WIRES system architecture">
+      <span class="zoom-chip">Inspect diagram ↗</span>
+    </a>
+  </div>
+</section>
+
+<dialog id="arch-dialog" aria-labelledby="viewer-title">
+  <div class="viewer-tools">
+    <strong id="viewer-title">System Architecture</strong>
+    <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="1" aria-label="Zoom in">＋</button>
+    <button id="zoom-reset" type="button">Reset</button>
+    <a href="./architecture-image.html" target="_blank" rel="noopener">Full image ↗</a>
+    <button id="viewer-close" type="button">Close</button>
+  </div>
+  <div class="viewer-scroll" tabindex="0" aria-label="Architecture diagram">
+    <img src="./assets/system-architecture.png" width="3840" height="1692" alt="Full architecture diagram">
+  </div>
+</dialog>
+
+<!-- DEMONSTRATIONS -->
+<section class="sec" id="gallery" aria-labelledby="demo-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Demonstrations</p>
+    <h2 class="hx rv" id="demo-title">Real hardware.<br>Closed-loop sim.</h2>
+    <div class="seg seg-center rv" role="group" aria-label="Demonstration category">
+      <button type="button" data-demo-tab="hardware" aria-pressed="true">Hardware</button>
+      <button type="button" data-demo-tab="simulation" aria-pressed="false">Simulation</button>
+    </div>
+  </div>
+  <div class="wrap-wide rv">
+    <div class="video-grid" id="demo-hardware">
+      <figure class="video-tile">
+        <div class="media" id="clip-ground-reach" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Low Reach" poster="./assets/ground-reach.webp" hidden><source src="./assets/ground-reach.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/ground-reach.mp4" aria-label="Play Low Reach">
+            <img src="./assets/ground-reach.webp" loading="lazy" alt="Low Reach">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Low Reach <a class="direct video-fallback" href="./assets/ground-reach.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-stand-up-v41" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Stand Up" poster="./assets/stand-up-v41.webp" hidden><source src="./assets/stand-up-v41.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/stand-up-v41.mp4" aria-label="Play Stand Up">
+            <img src="./assets/stand-up-v41.webp" loading="lazy" alt="Stand Up">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Stand Up <a class="direct video-fallback" href="./assets/stand-up-v41.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-lower-body-v41" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Lower Body" poster="./assets/lower-body-v41.webp" hidden><source src="./assets/lower-body-v41.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/lower-body-v41.mp4" aria-label="Play Lower Body">
+            <img src="./assets/lower-body-v41.webp" loading="lazy" alt="Lower Body">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Lower Body <a class="direct video-fallback" href="./assets/lower-body-v41.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-turn-side-v41" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="In-Place Turn · Side" poster="./assets/turn-side-v41.webp" hidden><source src="./assets/turn-side-v41.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/turn-side-v41.mp4" aria-label="Play In-Place Turn Side">
+            <img src="./assets/turn-side-v41.webp" loading="lazy" alt="In-Place Turn Side">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>In-Place Turn · Side <a class="direct video-fallback" href="./assets/turn-side-v41.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-turn-rear-v41" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="In-Place Turn · Rear" poster="./assets/turn-rear-v41.webp" hidden><source src="./assets/turn-rear-v41.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/turn-rear-v41.mp4" aria-label="Play In-Place Turn Rear">
+            <img src="./assets/turn-rear-v41.webp" loading="lazy" alt="In-Place Turn Rear">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>In-Place Turn · Rear <a class="direct video-fallback" href="./assets/turn-rear-v41.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-arm-front" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Arm Sweep" poster="./assets/arm-front.webp" hidden><source src="./assets/arm-front.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/arm-front.mp4" aria-label="Play Arm Sweep">
+            <img src="./assets/arm-front.webp" loading="lazy" alt="Arm Sweep">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Arm Sweep <a class="direct video-fallback" href="./assets/arm-front.mp4">Open</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="video-grid" id="demo-simulation" hidden>
+      <figure class="video-tile">
+        <div class="media" id="clip-sim-overview" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Table Approach" poster="./assets/sim-overview.webp" hidden><source src="./assets/sim-overview.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/sim-overview.mp4" aria-label="Play Table Approach">
+            <img src="./assets/sim-overview.webp" loading="lazy" alt="Table Approach">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Table Approach <a class="direct video-fallback" href="./assets/sim-overview.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-sim-wrist" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="Wrist Camera" poster="./assets/sim-wrist.webp" hidden><source src="./assets/sim-wrist.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/sim-wrist.mp4" aria-label="Play Wrist Camera">
+            <img src="./assets/sim-wrist.webp" loading="lazy" alt="Wrist Camera">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Wrist Camera <a class="direct video-fallback" href="./assets/sim-wrist.mp4">Open</a></figcaption>
+      </figure>
+      <figure class="video-tile">
+        <div class="media" id="clip-sample-place" data-player="grid">
+          <video controls muted loop playsinline preload="none" aria-label="π₀.₅ Pick and Place" poster="./assets/placement-result.webp" hidden><source src="./assets/sample-place.mp4" type="video/mp4"></video>
+          <a class="cover" href="./assets/sample-place.mp4" aria-label="Play π₀.₅ Pick and Place">
+            <img src="./assets/placement-result.webp" loading="lazy" alt="π₀.₅ Pick and Place">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor"/></svg></span>
+          </a>
+        </div>
+        <figcaption>π₀.₅ Pick &amp; Place <a class="direct video-fallback" href="./assets/sample-place.mp4">Open</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE GEOMETRY -->
+<section class="sec band" id="control" aria-labelledby="control-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Interactive Kinematics</p>
+    <h2 class="hx rv" id="control-title">Body pitch,<br>arm frame.</h2>
+  </div>
+  <div class="wrap-mid rv">
+    <div class="lab">
+      <svg id="geometry" viewBox="0 0 550 302" role="img" aria-labelledby="geometry-title">
+        <title id="geometry-title">A2-W and Z1 pitched arm-base coordinate frame</title>
+        <defs>
+          <marker id="arm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#265d97"/></marker>
+          <marker id="ground-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#55826b"/></marker>
+          <g id="robot-wheel"><circle r="18" fill="#2a3b51"/><circle r="13.5" fill="#445a72" stroke="#223349"/><circle r="9" fill="#adbdcc" stroke="#253951"/><path d="M0-8V8M-7-4l14 8M-7 4l14-8" stroke="#607991"/><circle r="3.5" fill="#edf3f9" stroke="#526b84"/></g>
+        </defs>
+        <path d="M19 245H531" stroke="#c0c8d2" stroke-width="1.3"/>
+        <path d="M19 249H531" stroke="#e5e9ef"/>
+        <ellipse cx="145" cy="245" rx="113" ry="5" fill="#1d1d1f" opacity=".06"/>
+        <path id="base-projection" fill="none" stroke="#6e8682" stroke-width="1" stroke-dasharray="3 4"/>
+        <g class="leg leg-far">
+          <polyline id="rear-far-leg" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="rear-far-knee" r="4.5" fill="#b9c9da" stroke="#405974" stroke-width="2"/>
+          <use id="rear-far-wheel" href="#robot-wheel" opacity=".68"/>
+        </g>
+        <g class="leg leg-far">
+          <polyline id="front-far-leg" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="front-far-knee" r="4.5" fill="#b9c9da" stroke="#405974" stroke-width="2"/>
+          <use id="front-far-wheel" href="#robot-wheel" opacity=".68"/>
+        </g>
+        <g class="leg leg-near">
+          <polyline id="rear-near-leg" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="rear-near-knee" r="5.5" fill="#d7e2ed" stroke="#405974" stroke-width="2"/>
+          <use id="rear-near-wheel" href="#robot-wheel"/>
+        </g>
+        <g class="leg leg-near">
+          <polyline id="front-near-leg" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="front-near-knee" r="5.5" fill="#d7e2ed" stroke="#405974" stroke-width="2"/>
+          <use id="front-near-wheel" href="#robot-wheel"/>
+        </g>
+        <g id="chassis" stroke="#334d69" stroke-linejoin="round">
+          <path d="M-145 9-132-3H37L54 10v17l-14 7H-138l-12-11z" fill="#5b7798" stroke-width="1.7"/>
+          <path d="M-143 10-131 1H36l16 11-19 13H-131l-13-6z" fill="#d7e3ef" stroke-width="1.2"/>
+          <path d="M-130 16h19m-16 4h15m125-9h15m-14 4h10" fill="none" stroke="#758fa9"/>
+          <path d="M-96 9h52l4 4-4 8h-54l-4-5z" fill="#7c99b8"/>
+          <path d="M49 12h5v9h-7" fill="#202e43"/><circle cx="51" cy="16" r="1.4" fill="#97d6ef" stroke="none"/>
+          <g fill="#6585a8" stroke-width="1.4"><circle cx="-126" cy="24" r="8"/><circle cx="29.664" cy="24" r="8"/></g>
+          <g fill="#d0ddeb"><circle cx="-126" cy="24" r="3.5"/><circle cx="29.664" cy="24" r="3.5"/></g>
+          <path d="M-13 5v-8l4-4H9l4 4v8z" fill="#6785a4"/>
+          <g id="arm-links">
+            <polyline id="arm-link-centers" points="0,-8 19,-62 79,-82 99,-75" fill="none" stroke-width="11" stroke-linecap="round"/>
+            <path d="M0-8 19-62 79-82 99-75" fill="none" stroke="#a9bfd6" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#d9e4ee" stroke-width="1.5"><circle cx="19" cy="-62" r="6"/><circle cx="79" cy="-82" r="5.5"/></g>
+            <g transform="translate(99,-75) rotate(19)"><rect x="-2" y="-5" width="10" height="10" rx="2" fill="#5b7798"/><path d="M7-4h8l4 3m-12 5h8l4-3" fill="none" stroke-width="2.4" stroke-linecap="round"/></g>
+          </g>
+        </g>
+        <path id="target-vector" fill="none" stroke="#8296ae" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M190 131h49" stroke="#b85d3b" stroke-width="1" stroke-dasharray="3 3"/>
+        <path id="pitch-arc" fill="none" stroke="#b85d3b" stroke-width="1.5"/>
+        <text id="pitch-label" class="geometry-small" fill="#8f462a">15°</text>
+        <g id="arm-axes" fill="none" stroke="#265d97" stroke-width="1.8" marker-end="url(#arm-arrow)"><path d="M0 0h69"/><path d="M0 0v-64"/></g>
+        <circle cx="190" cy="131" r="3.8" fill="#265d97" stroke="#ffffff" stroke-width="1.4"/>
+        <text id="axis-x" class="geometry-small" fill="#265d97">xᴀ</text><text id="axis-z" class="geometry-small" fill="#265d97">zᴀ</text>
+        <path d="M184 127l-21-82h-12" fill="none" stroke="#526b84" stroke-width="1"/>
+        <text x="147" y="49" text-anchor="end" class="geometry-small" fill="#304964">Arm base</text>
+        <path id="height-guide" fill="none" stroke="#b85d3b" stroke-dasharray="4 4"/>
+        <path id="height-dimension" fill="none" stroke="#b85d3b" stroke-width="1.3"/>
+        <text id="height-label" class="geometry-small" fill="#8f462a">22 cm</text>
+        <circle id="target" r="4.4" fill="#b85d3b" stroke="#fff" stroke-width="1.4"/>
+        <text id="target-label" text-anchor="end" class="geometry-small" fill="#8f462a">Target</text>
+        <circle cx="364" cy="245" r="3" fill="#ffffff" stroke="#b85d3b" stroke-width="1.3"/>
+        <g id="ground-frame">
+          <g fill="none" stroke="#55826b" stroke-width="1.6" marker-end="url(#ground-arrow)"><path d="M0 0h125"/><path d="M0 0v-34"/></g>
+          <circle r="3" fill="#55826b" stroke="#ffffff" stroke-width="1"/>
+          <text x="130" y="-3" class="geometry-small" fill="#3f6653">xɢ</text>
+          <text x="-8" y="-39" class="geometry-small" text-anchor="end" fill="#3f6653">zɢ</text>
+        </g>
+        <path id="forward-dimension" fill="none" stroke="#71869a" stroke-width="1"/>
+        <text id="forward-label" y="268" class="geometry-small" fill="#425c75" text-anchor="middle">58 cm</text>
+        <g class="geometry-legend"><path d="M27 279h20" stroke="#265d97" stroke-width="2"/><text x="53" y="283" fill="#265d97">Arm frame</text><path d="M157 279h20" stroke="#55826b" stroke-width="2"/><text x="183" y="283" fill="#3f6653">Ground frame</text><path d="M303 279h20" stroke="#b85d3b" stroke-dasharray="3 3"/><text x="329" y="283" fill="#8f462a">Projection</text></g>
+      </svg>
+      <div class="lab-controls">
+        <label for="pitch">Pitch <output id="pitch-value" for="pitch">15°</output></label>
+        <input id="pitch" type="range" min="0" max="35" value="15">
+        <label for="height">Height <output id="height-value" for="height">22 cm</output></label>
+        <input id="height" type="range" min="5" max="60" value="22">
+        <p id="target-reading" class="lab-reading">Arm frame: 60.2 cm forward, 0.4 cm down.</p>
+        <button id="reset" class="pill out" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" id="results" aria-labelledby="results-title">
+  <div class="wrap story-head">
+    <p class="eyebrow rv">Results</p>
+    <h2 class="hx rv" id="results-title">936 blind trials.<br>Zero falls.</h2>
+  </div>
+
+  <div class="wrap-wide rv">
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong>936/936</strong><span>Strict safety</span></div>
+      <div class="kpi-card"><strong>−93.5%</strong><span>Turn surge</span></div>
+      <div class="kpi-card"><strong>−88.2%</strong><span>60° crouch error</span></div>
+      <div class="kpi-card"><strong>4.66 mm</strong><span>Real-robot tracking</span></div>
+    </div>
+
+    <div class="seg seg-center res-tabs" role="group" aria-label="Result figures">
+      <button type="button" data-res-tab="sweep" aria-pressed="true">Velocity Sweep</button>
+      <button type="button" data-res-tab="ablation" aria-pressed="false">Ablation</button>
+      <button type="button" data-res-tab="hardware" aria-pressed="false">Hardware</button>
+      <button type="button" data-res-tab="sim2real" aria-pressed="false">Sim-to-Real &amp; π₀.₅</button>
+    </div>
+
+    <div class="stage-card res-stage">
+      <img id="res-img" src="./assets/results-sweep.png" width="3708" height="1010" loading="lazy" alt="936-episode velocity sweep comparison">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide footer-row">
+    <div class="footer-brand">
+      <img src="./assets/xjtu-wordmark-blue.png" width="110" height="28" alt="Xi'an Jiaotong University">
+      <span>· VAVE Lab · WIRES</span>
+    </div>
+    <a class="footer-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
