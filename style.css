@@ -34,14 +34,13 @@ button{cursor:pointer}
 .wrap{width:min(100% - 48px, 880px);margin-inline:auto}
 .wrap-mid{width:min(100% - 48px, 1020px);margin-inline:auto}
 .wrap-wide{width:min(100% - 48px, 1180px);margin-inline:auto}
-.wrap-arch{width:min(100% - 40px, 1320px);margin-inline:auto}
-.stage-arch{padding:clamp(8px, 1vw, 14px)}
+.wrap-arch{width:min(100% - 32px, 1380px);margin-inline:auto}
 .lab-narrow{max-width:1020px;margin-inline:auto}
 
 /* Floating Glass Pill Navbar */
 .nav{
   position:sticky;top:16px;z-index:100;
-  width:min(100% - 32px, 1060px);margin:16px auto 0;
+  width:min(100% - 32px, 1180px);margin:16px auto 0;
   padding:8px 10px 8px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   background:rgba(255,255,255,.82);
@@ -51,12 +50,14 @@ button{cursor:pointer}
   border-radius:var(--radius-pill);
   box-shadow:var(--shadow-nav);
 }
-.nav-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.nav-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .nav-mark{width:26px;height:auto;flex:none}
 .nav-title{font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.nav-sep{width:1px;height:16px;background:rgba(0,0,0,.14);margin-inline:4px}
+.nav-sep{width:1px;height:16px;background:rgba(0,0,0,.14);margin-inline:3px;flex:none}
+.nav-sep-soft{height:14px;background:rgba(0,0,0,.10);margin-inline:2px}
 .nav-crest{width:21px;height:21px;object-fit:contain;flex:none}
-.nav-lab{width:24px;height:auto;flex:none}
+.nav-wordmark{height:20px;width:auto;object-fit:contain;flex:none}
+.nav-lab{width:23px;height:auto;flex:none}
 .nav-lab-text{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .nav-links{display:flex;align-items:center;gap:7px}
 
@@ -182,6 +183,7 @@ button{cursor:pointer}
   overflow:hidden;
 }
 .stage-card img{width:100%;height:auto;border-radius:12px}
+.stage-card.stage-arch{padding:clamp(6px, .8vw, 10px)}
 
 /* Pipe Strip */
 .pipe-strip{
@@ -315,13 +317,14 @@ button{cursor:pointer}
 
 /* Responsive */
 @media(max-width:960px){
+  .nav-wordmark{display:none}
   .pipe-strip,.kpi-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .video-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   .next-grid{grid-template-columns:1fr}
 }
 @media(max-width:720px){
   .hide-sm{display:none}
-  .nav-sep,.nav-crest,.nav-lab,.nav-lab-text{display:none}
+  .nav-sep,.nav-crest,.nav-wordmark,.nav-lab,.nav-lab-text{display:none}
   .nav{width:calc(100% - 24px);padding:7px 9px 7px 14px}
   .wrap,.wrap-mid,.wrap-wide,.wrap-arch{width:calc(100% - 28px)}
   .hx{font-size:clamp(30px, 8.2vw, 40px)}
