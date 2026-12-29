@@ -62,9 +62,6 @@ function start(player, mode) {
   player.mode = mode;
   video.hidden = false;
   if (video.ended) video.currentTime = 0;
-  if (player === preview && preview.node.dataset.hero === "overview" && video.currentTime < 0.55) {
-    try { video.currentTime = 0.65; } catch {}
-  }
   video.play().catch(error => {
     if (attempt !== player.attempt) return;
     if (error.name === "NotSupportedError" && video.currentSrc === video.src) {
@@ -148,7 +145,7 @@ const HERO_META = {
   overview: {
     stat: "936/936 blind trials · 0 falls.",
     sub: "Unitree A2-W + Z1 · 50 Hz RL-WBC · 4.66 mm real-robot tracking.",
-    name: "WIRES whole-body manipulation film",
+    name: "VAVE Lab whole-body manipulation film",
   },
   hardware: {
     stat: "Real Unitree A2-W + Z1.",
@@ -160,7 +157,7 @@ const HERO_META = {
 function chooseFeatured(mode, userSelected = false) {
   const meta = HERO_META[mode] || HERO_META.overview;
   const asset = mode === "overview"
-    ? "hero-wires-v7"
+    ? "hero-vave-v8"
     : (heroNarrow.matches ? "hero-hardware-mobile-v6" : "hero-hardware-v6");
   const poster = "./assets/" + asset + ".webp";
   const url = "./assets/" + asset + ".mp4";
