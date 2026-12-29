@@ -67,14 +67,20 @@
     <p class="eyebrow rv">Core Mechanism</p>
     <h2 class="hx rv" id="mech-title">Body pitch meets<br>real-time IK.</h2>
     <div class="seg seg-center rv" role="group" aria-label="Core mechanism view">
-      <button type="button" data-mech-tab="kinematics" aria-pressed="true">Interactive Kinematics</button>
-      <button type="button" data-mech-tab="architecture" aria-pressed="false">Policy Architecture</button>
+      <button type="button" data-mech-tab="architecture" aria-pressed="true">Policy Architecture</button>
+      <button type="button" data-mech-tab="kinematics" aria-pressed="false">Interactive Kinematics</button>
     </div>
   </div>
 
-  <div class="wrap-mid rv">
-    <!-- Tab 1: Interactive Kinematics -->
-    <div class="lab" id="mech-kinematics">
+  <div class="wrap-arch rv">
+    <!-- Tab 1 (Default): WBC Policy Architecture -->
+    <a class="stage-card stage-arch arch-preview" id="mech-architecture" href="./assets/wbc-architecture.png" aria-label="Inspect WBC policy architecture">
+      <img src="./assets/wbc-architecture.png" loading="lazy" alt="IK-Coupled Multi-Critic WBC architecture">
+      <span class="zoom-chip">Enlarge ↗</span>
+    </a>
+
+    <!-- Tab 2: Interactive Kinematics -->
+    <div class="lab lab-narrow" id="mech-kinematics" hidden>
       <svg id="geometry" viewBox="0 0 550 302" role="img" aria-labelledby="geometry-title">
         <title id="geometry-title">A2-W and Z1 pitched arm-base coordinate frame</title>
         <defs>
@@ -156,12 +162,6 @@
         <button id="reset" class="pill out" type="button">Reset</button>
       </div>
     </div>
-
-    <!-- Tab 2: WBC Policy Architecture -->
-    <a class="stage-card arch-preview" id="mech-architecture" href="./assets/wbc-architecture.png" hidden aria-label="Inspect WBC policy architecture">
-      <img src="./assets/wbc-architecture.png" loading="lazy" alt="IK-Coupled Multi-Critic WBC architecture">
-      <span class="zoom-chip">Enlarge ↗</span>
-    </a>
 
     <ol class="pipe-strip mech-strip" aria-label="Controller specifications">
       <li><span>Feedback</span><strong>6-D IK Residual</strong></li>

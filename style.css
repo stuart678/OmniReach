@@ -34,6 +34,9 @@ button{cursor:pointer}
 .wrap{width:min(100% - 48px, 880px);margin-inline:auto}
 .wrap-mid{width:min(100% - 48px, 1020px);margin-inline:auto}
 .wrap-wide{width:min(100% - 48px, 1180px);margin-inline:auto}
+.wrap-arch{width:min(100% - 40px, 1320px);margin-inline:auto}
+.stage-arch{padding:clamp(8px, 1vw, 14px)}
+.lab-narrow{max-width:1020px;margin-inline:auto}
 
 /* Floating Glass Pill Navbar */
 .nav{
@@ -320,7 +323,7 @@ button{cursor:pointer}
   .hide-sm{display:none}
   .nav-sep,.nav-crest,.nav-lab,.nav-lab-text{display:none}
   .nav{width:calc(100% - 24px);padding:7px 9px 7px 14px}
-  .wrap,.wrap-mid,.wrap-wide{width:calc(100% - 28px)}
+  .wrap,.wrap-mid,.wrap-wide,.wrap-arch{width:calc(100% - 28px)}
   .hx{font-size:clamp(30px, 8.2vw, 40px)}
   .video-grid{grid-template-columns:1fr}
   .capsule{border-radius:20px;padding:14px 14px;justify-content:center;text-align:center}
