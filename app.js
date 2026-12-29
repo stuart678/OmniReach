@@ -2,7 +2,7 @@
 
 const byId = id => document.getElementById(id);
 
-/* --- 1. Video players with viewport-aware autoplay --- */
+/* --- 1. Viewport-aware video players --- */
 const players = [...document.querySelectorAll("[data-player]")].map(node => ({
   node,
   video: node.querySelector("video"),
@@ -138,7 +138,7 @@ for (const player of players) {
   video.src = cover.href;
 }
 
-/* --- 2. Hero Showcase Switcher --- */
+/* --- 2. Hero Showcase Switcher (Simulation / Hardware) --- */
 const heroNarrow = matchMedia("(max-width: 720px)");
 const heroButtons = [...document.querySelectorAll("[data-hero-mode]")];
 const heroStat = byId("hero-title-stat");
@@ -147,18 +147,13 @@ const heroContext = byId("hero-context");
 const HERO_META = {
   overview: {
     stat: "936/936 blind trials · 0 falls.",
-    sub: "Closed-loop WBC on Unitree A2-W + Z1.",
-    name: "WIRES closed-loop demonstration",
+    sub: "Unitree A2-W + Z1 · 50 Hz RL-WBC · 4.66 mm real-robot tracking.",
+    name: "WIRES whole-body manipulation film",
   },
   hardware: {
     stat: "Real Unitree A2-W + Z1.",
-    sub: "50 Hz whole-body control · 4.66 mm tracking.",
+    sub: "Zero-shot transfer · 50 Hz whole-body control · 500 Hz Z1 servo.",
     name: "Hardware demonstration",
-  },
-  simulation: {
-    stat: "Real2Sim tabletop manipulation.",
-    sub: "3DGS scene + PhysX contact with π₀.₅.",
-    name: "Tabletop simulation demonstration",
   },
 };
 
@@ -166,9 +161,7 @@ function chooseFeatured(mode, userSelected = false) {
   const meta = HERO_META[mode] || HERO_META.overview;
   const asset = mode === "overview"
     ? "hero-wires-v7"
-    : mode === "simulation"
-      ? (heroNarrow.matches ? "hero-simulation-mobile-v62" : "hero-simulation-v62")
-      : (heroNarrow.matches ? "hero-hardware-mobile-v6" : "hero-hardware-v6");
+    : (heroNarrow.matches ? "hero-hardware-mobile-v6" : "hero-hardware-v6");
   const poster = "./assets/" + asset + ".webp";
   const url = "./assets/" + asset + ".mp4";
   const {video, node, cover} = preview;
@@ -197,29 +190,27 @@ heroNarrow.addEventListener("change", () => {
   if (preview.node.dataset.hero !== "overview") chooseFeatured(preview.node.dataset.hero);
 });
 
-/* --- 3. Demo Category Tabs (Hardware / Simulation) --- */
-const demoButtons = [...document.querySelectorAll("[data-demo-tab]")];
-const demoPanels = {
-  hardware: byId("demo-hardware"),
-  simulation: byId("demo-simulation"),
+/* --- 3. Mechanism Tabs (Interactive Kinematics / Policy Architecture) --- */
+const mechButtons = [...document.querySelectorAll("[data-mech-tab]")];
+const mechPanels = {
+  kinematics: byId("mech-kinematics"),
+  architecture: byId("mech-architecture"),
 };
-for (const btn of demoButtons) {
+for (const btn of mechButtons) {
   btn.addEventListener("click", () => {
-    const target = btn.dataset.demoTab;
-    for (const b of demoButtons) b.setAttribute("aria-pressed", String(b === btn));
-    for (const [k, panel] of Object.entries(demoPanels)) panel.hidden = k !== target;
-    updatePlayback();
+    const target = btn.dataset.mechTab;
+    for (const b of mechButtons) b.setAttribute("aria-pressed", String(b === btn));
+    for (const [k, panel] of Object.entries(mechPanels)) panel.hidden = k !== target;
   });
 }
 
-/* --- 4. Results Figure Switcher --- */
+/* --- 4. Quantitative Results Figure Switcher --- */
 const resButtons = [...document.querySelectorAll("[data-res-tab]")];
 const resImg = byId("res-img");
 const RES_FIGS = {
-  sweep:    {src: "./assets/results-sweep.png",    alt: "936-episode velocity sweep comparison"},
-  ablation: {src: "./assets/results-ablation.png", alt: "Targeted stress tests and four-policy ablation"},
-  hardware: {src: "./assets/results-hardware.png", alt: "Real hardware circle tracking and hip thermal measurements"},
-  sim2real: {src: "./assets/results-sim2real.png", alt: "Sim-to-Real alignment and closed-loop pi0.5 manipulation"},
+  sweep:      {src: "./assets/results-sweep.png",      alt: "936-episode velocity sweep comparison"},
+  ablation:   {src: "./assets/results-ablation.png",   alt: "Targeted stress tests and four-policy ablation"},
+  checkpoint: {src: "./assets/results-checkpoint.png", alt: "Training checkpoint progression from 6.27k to 7.05k"},
 };
 for (const btn of resButtons) {
   btn.addEventListener("click", () => {
@@ -231,7 +222,7 @@ for (const btn of resButtons) {
   });
 }
 
-/* --- 5. Intersection Observers (Videos + Scroll Reveal) --- */
+/* --- 5. Observers (Videos + Scroll Reveal) --- */
 if ("IntersectionObserver" in window) {
   const vObs = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -337,7 +328,7 @@ for (const input of [pitch, height]) input.addEventListener("input", updateGeome
 byId("reset").addEventListener("click", () => { pitch.value = 15; height.value = 22; updateGeometry(); });
 updateGeometry();
 
-/* --- 7. Architecture Diagram Zoom Modal --- */
+/* --- 7. WBC Architecture Zoom Modal --- */
 const architecture = document.querySelector(".arch-preview");
 const viewer = byId("arch-dialog");
 const viewport = viewer.querySelector(".viewer-scroll");
